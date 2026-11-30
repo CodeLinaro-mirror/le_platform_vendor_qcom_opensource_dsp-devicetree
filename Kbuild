@@ -53,7 +53,12 @@ endif
 
 
 ifeq ($(CONFIG_ARCH_X1E80100), y)
-dtbo-y += x1e80100/x1e80100-dsp.dtbo
+ifeq ($(TARGET_BOARD_PLATFORM),hamoa)
+dtbo-y += x1e80100/x1e80100-al-dsp.dtbo
+endif
+ifeq ($(TARGET_BOARD_PLATFORM),hamoa_la)
+dtbo-y += x1e80100/x1e80100-la-dsp.dtbo
+endif
 endif
 
 ifeq ($(CONFIG_ARCH_X1P42100), y)
